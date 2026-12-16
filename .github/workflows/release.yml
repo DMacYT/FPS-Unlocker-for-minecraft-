@@ -1,0 +1,46 @@
+name: Build and publish preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download Gradle
+        run: |
+          curl -L --fail https://services.gradle.org/distributions/gradle-9.2.1-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-9.2.1/bin" >> "$GITHUB_PATH"
+      - name: Build mod
+        run: gradle --no-daemon build
+      - name: Publish preview release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-preview
+          name: FPS Unlocker 0.1.0 — Preview
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          generate_release_notes: true
+          body: |
+            ## Early development preview
+
+            This is a technical prototype to validate the Minecraft 26.2 NeoForge project and automated build pipeline.
+
+            **The in-game settings screen, FPS presets, VSync toggle, and settings persistence are not implemented yet.** This is not a feature-complete FPS Unlocker.
+
+            ### Compatibility
+            - Minecraft 26.2
+            - NeoForge 26.2
+
+            The planned features will be added in upcoming builds.
+          files: build/libs/*.jar
