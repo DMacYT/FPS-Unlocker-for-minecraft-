@@ -29,7 +29,7 @@ jobs:
           tag_name: v0.1.0-preview
           name: FPS Unlocker 0.1.0 — Preview
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          prerelease: false
           generate_release_notes: true
           body: |
             ## Early development preview
