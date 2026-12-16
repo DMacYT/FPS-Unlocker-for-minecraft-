@@ -29,13 +29,13 @@ jobs:
       - name: Publish preview release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0-preview
-          name: FPS Unlocker 0.1.0 — Preview
+          tag_name: v0.1.1-preview
+          name: FPS Unlocker 0.1.1 — Preview
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
           body: |
-            ## FPS Unlocker 0.1.0 — Early Preview
+            ## FPS Unlocker 0.1.1 — Early Preview
 
             This build includes the first functional FPS controls for Minecraft 26.2 with NeoForge.
 
@@ -44,6 +44,7 @@ jobs:
             - VSync toggle.
             - In-game settings screen: open **Options → FPS Unlocker**.
             - Persistent settings in `config/fpsunlocker-client.properties`.
+            - English-localized settings labels.
 
             ### Compatibility
             - Minecraft 26.2
