@@ -5,13 +5,13 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
- * Small settings screen for FPS presets and VSync.
+ * Settings screen for FPS presets and VSync.
  */
 public final class FpsSettingsScreen extends Screen {
     private final Screen parent;
 
     public FpsSettingsScreen(Screen parent) {
-        super(Component.literal("FPS Unlocker"));
+        super(Component.translatable("screen.fpsunlocker.title"));
         this.parent = parent;
     }
 
@@ -31,17 +31,23 @@ public final class FpsSettingsScreen extends Screen {
             rebuildWidgets();
         }).bounds(x, y + 28, buttonWidth, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("Done"), button ->
+        addRenderableWidget(Button.builder(Component.translatable("screen.fpsunlocker.done"), button ->
             minecraft.gui.setScreen(parent)
         ).bounds(x, y + 68, buttonWidth, 20).build());
     }
 
     private static Component fpsLabel() {
         String preset = FPSUnlocker.getSelectedFps();
-        return Component.literal("FPS limit: " + ("UNLIMITED".equals(preset) ? "Unlimited" : preset));
+        String value = "UNLIMITED".equals(preset) ? "Unlimited" : preset;
+        return Component.translatable("screen.fpsunlocker.fps_limit", value);
     }
 
     private static Component vsyncLabel() {
-        return Component.literal("VSync: " + (FPSUnlocker.isVsyncEnabled() ? "ON" : "OFF"));
+        return Component.translatable(
+            "screen.fpsunlocker.vsync",
+            Component.translatable(FPSUnlocker.isVsyncEnabled()
+                ? "options.on"
+                : "options.off")
+        );
     }
 }
