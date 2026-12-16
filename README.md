@@ -16,12 +16,12 @@ A lightweight, client-side NeoForge mod for Minecraft 26.2.
 - NeoForge 26.2.0.95
 - Java 25
 
-This is an early preview. The latest source has passed the automated Gradle build, but in-game behavior still needs player testing.
+Version 0.1.1 is an early preview. The latest source passes the automated Gradle build, but in-game behavior still needs player testing.
 
 ## Install
 
 1. Install NeoForge for Minecraft 26.2.
-2. Download `fpsunlocker-0.1.0.jar` from [Releases](https://github.com/DMacYT/FPS-Unlocker-for-minecraft-/releases/latest).
+2. Download `fpsunlocker-0.1.1.jar` from [Releases](https://github.com/DMacYT/FPS-Unlocker-for-minecraft-/releases/latest).
 3. Put the JAR in your Minecraft `mods` folder.
 4. Launch the NeoForge profile.
 5. Open **Options → FPS Unlocker** to change the settings.
