@@ -24,8 +24,14 @@ jobs:
           curl -L --fail https://services.gradle.org/distributions/gradle-9.2.1-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-9.2.1/bin" >> "$GITHUB_PATH"
-      - name: Build mod
-        run: gradle --no-daemon build
+      - name: Build mod with retry for transient Maven errors
+        run: |
+          for attempt in 1 2 3; do
+            gradle --no-daemon build && exit 0
+            echo "Build attempt $attempt failed; retrying after a short delay..."
+            sleep 20
+          done
+          exit 1
       - name: Publish preview release
         uses: softprops/action-gh-release@v2
         with:
