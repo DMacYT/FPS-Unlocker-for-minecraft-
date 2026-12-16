@@ -29,18 +29,26 @@ jobs:
           tag_name: v0.1.0-preview
           name: FPS Unlocker 0.1.0 — Preview
           target_commitish: ${{ github.sha }}
-          prerelease: false
+          prerelease: true
           generate_release_notes: true
           body: |
-            ## Early development preview
+            ## FPS Unlocker 0.1.0 — Early Preview
 
-            This is a technical prototype to validate the Minecraft 26.2 NeoForge project and automated build pipeline.
+            This build includes the first functional FPS controls for Minecraft 26.2 with NeoForge.
 
-            **The in-game settings screen, FPS presets, VSync toggle, and settings persistence are not implemented yet.** This is not a feature-complete FPS Unlocker.
+            ### Included
+            - FPS presets: 60 / 120 / 144 / 165 / 240 / 360 FPS and Unlimited.
+            - VSync toggle.
+            - In-game settings screen: open **Options → FPS Unlocker**.
+            - Persistent settings in `config/fpsunlocker-client.properties`.
 
             ### Compatibility
             - Minecraft 26.2
-            - NeoForge 26.2
+            - NeoForge 26.2.0.95
+            - Java 25
 
-            The planned features will be added in upcoming builds.
+            ### Important
+            The source compiles successfully in CI, but this preview has not yet been verified in a live Minecraft client. Please report crashes, missing menu buttons, or settings that do not apply.
+
+            Unlimited removes Minecraft's configured FPS cap; it cannot guarantee a specific FPS.
           files: build/libs/*.jar
