@@ -1,4 +1,7 @@
 {
-  "key.categories.fpsunlocker": "FPS Unlocker",
-  "key.fpsunlocker.open_settings": "Open FPS Unlocker settings"
+  "screen.fpsunlocker.title": "FPS Unlocker",
+  "screen.fpsunlocker.open": "FPS Unlocker",
+  "screen.fpsunlocker.done": "Done",
+  "screen.fpsunlocker.fps_limit": "FPS limit: %s",
+  "screen.fpsunlocker.vsync": "VSync: %s"
 }
