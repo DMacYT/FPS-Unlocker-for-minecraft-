@@ -165,7 +165,7 @@ public final class FPSUnlocker {
             int x = (screen.width - buttonWidth) / 2;
             int y = screen.height - 52;
             event.addListener(Button.builder(Component.literal("FPS Unlocker"), button ->
-                    Minecraft.getInstance().setScreen(new FpsSettingsScreen(screen)))
+                    Minecraft.getInstance().gui.setScreen(new FpsSettingsScreen(screen)))
                 .bounds(x, y, buttonWidth, 20)
                 .build());
         }

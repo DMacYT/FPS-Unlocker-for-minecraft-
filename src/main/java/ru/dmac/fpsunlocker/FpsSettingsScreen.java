@@ -32,7 +32,7 @@ public final class FpsSettingsScreen extends Screen {
         }).bounds(x, y + 28, buttonWidth, 20).build());
 
         addRenderableWidget(Button.builder(Component.literal("Done"), button ->
-            minecraft.setScreen(parent)
+            minecraft.gui.setScreen(parent)
         ).bounds(x, y + 68, buttonWidth, 20).build());
     }
 
